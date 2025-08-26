@@ -4,10 +4,10 @@ using System.Data;
 public class TableMapper : ITableMapper
 {
     private const string _sourceConnectionString =
-    "Data Source=DESKTOP-419JFLE;Initial Catalog=BDCustomer;Integrated Security=True;TrustServerCertificate=True;";
+    "";
 
     private const string _destinationConnectionString =
-    "Data Source=DESKTOP-419JFLE;Initial Catalog=BostonDynamics;Integrated Security=True;TrustServerCertificate=True;";
+    "";
 
     //Holds the data.
     private DataTable dataTable
@@ -62,11 +62,6 @@ public class TableMapper : ITableMapper
             Console.WriteLine(ex.Message);
             return dataTable;
         }
-        finally
-        {
-
-        }
-
     }
 
     //Update data.
@@ -126,14 +121,14 @@ public class TableMapper : ITableMapper
                     SqlCommand setOffCmd = new SqlCommand(setIdentityInsertOff, destinationConnection);
                     setOffCmd.ExecuteNonQuery();
                 }
+
+                Console.WriteLine("Data transfer complete.");
             }
         }
         catch (Exception ex)
         {
             Console.WriteLine(ex.ToString());
         }
-
-        Console.WriteLine("Data transfer complete.");
     }
 }
 
