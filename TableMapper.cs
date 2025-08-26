@@ -1,26 +1,30 @@
 ﻿using Microsoft.Data.SqlClient;
 using System.Data;
 
-public class TableMapper : ITableMapper 
+public class TableMapper : ITableMapper
 {
-    //The database you are getting data from.
     private const string _sourceConnectionString =
-   "";
+    "Data Source=DESKTOP-419JFLE;Initial Catalog=BDCustomer;Integrated Security=True;TrustServerCertificate=True;";
 
-    //The database you are adding data to.
     private const string _destinationConnectionString =
-    "";
+    "Data Source=DESKTOP-419JFLE;Initial Catalog=BostonDynamics;Integrated Security=True;TrustServerCertificate=True;";
 
     //Holds the data.
     private DataTable dataTable
     { get; set; }
 
+
+    //Use the Table class' set properties.
     private readonly Table _table;
 
     public TableMapper(Table table)
     {
         _table = table;
     }
+
+    //For updating primary keys in case.
+    private string setIdentityInsertOn => $"SET IDENTITY_INSERT {_table.tableName} ON";
+    private string setIdentityInsertOff => $"SET IDENTITY_INSERT {_table.tableName} OFF";
 
 
     //Selects all data from a table.
@@ -36,7 +40,7 @@ public class TableMapper : ITableMapper
 
                 sourceConnection.Open();
 
-                string selectTableQuery = 
+                string selectTableQuery =
                     $"SELECT {_table.primaryKeyColumnName}, {setParametersList}" +
                     $"\n" +
                     $"FROM {_table.tableName};";
